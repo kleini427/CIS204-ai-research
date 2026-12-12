@@ -1,3 +1,5 @@
+#CIS204-ai-research
+
 1. Program Purpose
    * Identify a problem that will be solved by your program?
         - My program will allow for runners who log their workout data to see long-term trends in their progress and help them find areas to optimize their runs. Without computer analysis, it is hard to tell whether their overall pace is improving, or how external factors like pre-run meals affect their performance. My program solves this by identifying their best and worst performances, locating the overall trend of their fitness, and highlighting aspects where they can improve their running experience (such as pre-workout nutrition).
