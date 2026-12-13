@@ -27,7 +27,6 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
 
     while (fgets(line, sizeof(line), file) != NULL) {
         Run run;
-        char extra;
 
         if (sscanf(line, "%11[^\t]\t%d\t%lf\t%63[^\r\n]",
                    run.date, &run.time, &run.distance, run.meal) != 4) {
@@ -205,7 +204,7 @@ void calculateStats(const Run *runs, int count, double *averageTime, double *ave
 }
 
 //Written without AI
-void displayReport(const Run *runs, int count, double *averageTime, double *averageDistance, double *averagePace, double *slope, Run *timeSorted)
+void displayReport(int count, double *averageTime, double *averageDistance, double *averagePace, double *slope, Run *timeSorted)
 {
     if (count <= 0) {
         printf("No runs to report.\n");

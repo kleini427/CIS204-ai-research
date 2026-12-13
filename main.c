@@ -79,7 +79,7 @@ int main(void)
                 if (timeSorted != NULL){
                     sortByTime(runs, timeSorted, count);
                     calculateStats(runs, count, averageTime, averageDistance, averagePace, slope);
-                    displayReport(runs, count, averageTime, averageDistance, averagePace, slope, timeSorted);
+                    displayReport(count, averageTime, averageDistance, averagePace, slope, timeSorted);
                 }
             } else {
                 printf("No run data.\n");
