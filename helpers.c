@@ -28,9 +28,61 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
     while (fgets(line, sizeof(line), file) != NULL) {
         Run run;
 
-        if (sscanf(line, "%11[^\t]\t%d\t%lf\t%63[^\r\n]",
-                   run.date, &run.time, &run.distance, run.meal) != 4) {
-            continue;
+        if (strchr(line, '\t') != NULL) {
+            if (sscanf(line, "%11[^\t]\t%d\t%lf\t%63[^\r\n]",
+                       run.date, &run.time, &run.distance, run.meal) != 4) {
+                continue;
+            }
+        } else {
+            char *mealStart;
+            char *dateStart;
+            char *lineEnd;
+            char *mealEnd;
+            int position;
+
+            if (sscanf(line, "%d %lf %n", &run.time, &run.distance,
+                       &position) != 2) {
+                continue;
+            }
+
+            mealStart = line + position;
+            while (*mealStart == ' ' || *mealStart == '\t') {
+                mealStart++;
+            }
+
+            lineEnd = line + strlen(line);
+            while (lineEnd > mealStart &&
+                   (lineEnd[-1] == '\r' || lineEnd[-1] == '\n' ||
+                    lineEnd[-1] == ' ' || lineEnd[-1] == '\t')) {
+                lineEnd--;
+            }
+
+            dateStart = lineEnd;
+            while (dateStart > mealStart &&
+                   dateStart[-1] != ' ' && dateStart[-1] != '\t') {
+                dateStart--;
+            }
+
+            mealEnd = dateStart;
+            while (mealEnd > mealStart &&
+                   (mealEnd[-1] == ' ' || mealEnd[-1] == '\t')) {
+                mealEnd--;
+            }
+
+            if (dateStart == lineEnd || mealStart == mealEnd) {
+                continue;
+            }
+
+            if ((int)(lineEnd - dateStart) >= (int)sizeof(run.date) ||
+                (int)(mealEnd - mealStart) >= (int)sizeof(run.meal)) {
+                continue;
+            }
+
+            strncpy(run.date, dateStart, (size_t)(lineEnd - dateStart));
+            run.date[lineEnd - dateStart] = '\0';
+
+            strncpy(run.meal, mealStart, (size_t)(mealEnd - mealStart));
+            run.meal[mealEnd - mealStart] = '\0';
         }
 
         if (run.time <= 0 || run.distance <= 0.0) {
