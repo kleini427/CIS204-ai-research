@@ -13,6 +13,6 @@ void addRun(Run **runs, int *count, int *capacity);
 int saveRuns(const Run *runs, int count, const char *filename);
 void sortByTime(Run *runs, Run *timeSorted, int count);
 void calculateStats(const Run *runs, int count, double *averageTime, double *averageDistance, double *averagePace, double *slope);
-void displayReport(const Run *runs, int count, double *averageTime, double *averageDistance, double *averagePace, double *slope, Run *timeSorted);
+void displayReport(int count, double *averageTime, double *averageDistance, double *averagePace, double *slope, Run *timeSorted);
 
 #endif
