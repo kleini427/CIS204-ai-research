@@ -6,6 +6,12 @@
 
 int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
 {
+    /* Open the TSV file for reading. */
+    /* Read each line and split it into date, time, distance, and meal fields. */
+    /* Grow the dynamic array when needed using realloc to update the pointer. */
+    /* Store valid records, update count and capacity, then close the file. */
+    /* Return 1 on success or 0 if the file cannot be loaded. */
+
     FILE *file = fopen(filename, "r");
     char line[256];
 
@@ -117,6 +123,11 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
 
 void addRun(Run **runs, int *count, int *capacity)
 {
+    /* Prompt the user for date, run time, distance, and meal. */
+    /* Validate inputs and reject values that cannot represent a valid run. */
+    /* Grow the dynamic array when count has reached capacity. */
+    /* Store the new run in the array and increase count. */
+
     Run run;
     int c;
 
@@ -180,6 +191,10 @@ void addRun(Run **runs, int *count, int *capacity)
 
 int saveRuns(const Run *runs, int count, const char *filename)
 {
+    /* Open the TSV file for writing. */
+    /* Write each run in date, time, distance, meal order using tab separators. */
+    /* Close the file and report whether the save completed successfully. */
+
     FILE *file = fopen(filename, "w");
     int i;
 
@@ -200,6 +215,9 @@ int saveRuns(const Run *runs, int count, const char *filename)
 
 void sortByTime(Run *runs, Run *timeSorted, int count)
 {
+    /* Compare pairs of runs by their time values. */
+    /* Swap runs so the array is ordered from shortest to longest time. */
+
     int i;
 
     for (i = 0; i < count; i++) {
@@ -219,7 +237,7 @@ void sortByTime(Run *runs, Run *timeSorted, int count)
     }
 }
 
-//Written without AI
+//WRITTEN WITHOUT AI
 void calculateStats(const Run *runs, int count, double *averageTime, double *averageDistance, double *averagePace, double *slope)
 {
     if (count <= 0) {
@@ -258,7 +276,7 @@ void calculateStats(const Run *runs, int count, double *averageTime, double *ave
     *slope = paceIncrease / count;
 }
 
-//Written without AI
+//WRITTEN WITHOUT AI
 void displayReport(int count, double *averageTime, double *averageDistance, double *averagePace, double *slope, Run *timeSorted)
 {
     if (count <= 0) {
@@ -270,8 +288,8 @@ void displayReport(int count, double *averageTime, double *averageDistance, doub
     int limit;
 
     printf("Run Report:\n");
-    printf("\n\tAverage Time: %.2f\n", *averageTime);
-    printf("\tAverage Distance: %.2f\n", *averageDistance);
+    printf("\n\tAverage Time (seconds): %.2f\n", *averageTime);
+    printf("\tAverage Distance (miles): %.2f\n", *averageDistance);
     printf("\tAverage Pace: %.2f MPH\n", *averagePace*3600);
     printf("\tAverage Pace Increase Per Run: %.2f MPH\n", *slope*3600);
 
