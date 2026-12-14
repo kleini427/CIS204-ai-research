@@ -10,6 +10,7 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
     char line[256];
 
     if (file == NULL) {
+        printf("Error opening file for reading.\n");
         return 0;
     }
 
@@ -21,6 +22,7 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
         if (*runs == NULL) {
             *capacity = 0;
             fclose(file);
+            printf("Memory allocation failed.\n");
             return 0;
         }
     }
@@ -96,6 +98,7 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
             expanded = (Run *)realloc(*runs,
                                       (size_t)newCapacity * sizeof(Run));
             if (expanded == NULL) {
+                printf("Memory allocation failed.\n");
                 fclose(file);
                 return 0;
             }
@@ -181,6 +184,7 @@ int saveRuns(const Run *runs, int count, const char *filename)
     int i;
 
     if (file == NULL) {
+        printf("Error opening file for writing.\n");
         return 0;
     }
 
@@ -243,7 +247,7 @@ void calculateStats(const Run *runs, int count, double *averageTime, double *ave
             totalPace += 0.0;
         }
 
-        if ((time[i].time > 0.0) && (i > 0) && (runs[i - 1].time > 0.0)) {
+        if ((runs[i].time > 0.0) && (i > 0) && (runs[i - 1].time > 0.0)) {
             paceIncrease += (runs[i].distance / runs[i].time) - (runs[i - 1].distance / runs[i - 1].time);
         }
     }
@@ -268,8 +272,8 @@ void displayReport(int count, double *averageTime, double *averageDistance, doub
     printf("Run Report:\n");
     printf("\n\tAverage Time: %.2f\n", *averageTime);
     printf("\tAverage Distance: %.2f\n", *averageDistance);
-    printf("\tAverage Pace: %.2f\n", *averagePace);
-    printf("\tAverage Pace Decrease Per Run: %.2f\n", *slope);
+    printf("\tAverage Pace: %.2f MPH\n", *averagePace*3600);
+    printf("\tAverage Pace Increase Per Run: %.2f MPH\n", *slope*3600);
 
     if(count < 3) {
         limit = count;
