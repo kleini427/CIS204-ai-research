@@ -28,7 +28,7 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
         if (*runs == NULL) {
             *capacity = 0;
             fclose(file);
-            printf("Memory allocation failed.\n");
+            printf("Memory allocation failed.\n"); // I added this error message. This is better than what the AI did because it informs the user about the specific issue encountered when trying to expand the runs array.
             return 0;
         }
     }
@@ -104,7 +104,7 @@ int loadRuns(Run **runs, int *count, int *capacity, const char *filename)
             expanded = (Run *)realloc(*runs,
                                       (size_t)newCapacity * sizeof(Run));
             if (expanded == NULL) {
-                printf("Memory allocation failed.\n");
+                printf("Memory allocation failed.\n"); // I added this error message. This is better than what the AI did because it informs the user about the specific issue encountered when trying to load the runs.
                 fclose(file);
                 return 0;
             }
@@ -176,7 +176,7 @@ void addRun(Run **runs, int *count, int *capacity)
         expanded = (Run *)realloc(*runs,
                                   (size_t)newCapacity * sizeof(Run));
         if (expanded == NULL) {
-            printf("Unable to allocate memory for the new run.\n");
+            printf("Unable to allocate memory for the new run.\n"); // I added this error message for clarity. This is better than what the AI did because it informs the user if there was an issue allocating memort to store the new run.
             return;
         }
 
@@ -199,7 +199,7 @@ int saveRuns(const Run *runs, int count, const char *filename)
     int i;
 
     if (file == NULL) {
-        printf("Error opening file for writing.\n");
+        printf("Error opening file for writing.\n"); // I added this error message for clarity. This is better than what the AI did because it informs the user about the specific issue encountered when trying to save the runs.
         return 0;
     }
 

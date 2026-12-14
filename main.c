@@ -61,6 +61,10 @@ int main(void)
         printf("File loaded successfully.\n");
     }
 
+    printf("Size of one record: %zu bytes\n", sizeof(Run));
+    printf("Address of local variable: %p\n", (void *)&count);
+    printf("Address of record 0: %p\n", (void *)&runs[0]);
+
     //WRITTEN WITHOUT AI
     while (userChoice != 0) {
         printf("- Enter 1 to add a new run.\n");

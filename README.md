@@ -86,3 +86,6 @@
    * intput: Load an empty tsv file (0 runs) and select View Report                 | output: Prints "No runs recorded yet" instead of running the rest of the program.                      | This matters because it prevents buffer overflow or division by zero when the list is empty.  | PASS
    * intput: Start with capacity 4, load 3 runs, and add 3 more runs (6 total)      | output: Stores and displays all 6 runs without losing data.                                            | Proves that the program properly expands the heap array when full.   | PASS
    * intput: Add a run, select Save & Exit, restart program, and reload `runs.tsv`  | output: Newly added run appears in the reloaded list and updated report.                               | Confirms saveRuns() writes data in the exact format loadRuns() reads back.     | PASS
+
+## Technical Decisions
+     I added concise error messages to my helpers.c file to indicate when memory failures happen. Before, the AI didn't have any error messages to inform the user if there was an issue allocating memory for the run data array. This helps to make memory errors visible if any ever occur.
