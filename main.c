@@ -53,7 +53,7 @@ int main(void)
     double *slope = &slopeValue;
 
     printf("Enter the file you would like to read run data from: ");
-    scanf("%s", filename);
+    readLine(filename, sizeof(filename));
 
     if (loadRuns(&runs, &count, &capacity, filename) == 0) {
         printf("Couldn't open file.\n");
@@ -61,13 +61,20 @@ int main(void)
         printf("File loaded successfully.\n");
     }
 
-    //written without AI
+    //WRITTEN WITHOUT AI
     while (userChoice != 0) {
-        printf("Enter 1 to add a new run.\n");
-        printf("Enter 2 for progress report.\n");
-        printf("Enter 0 to exit the program.\n");
+        printf("- Enter 1 to add a new run.\n");
+        printf("- Enter 2 for progress report.\n");
+        printf("- Enter 0 to exit the program.\n");
 
-        scanf("%d", &userChoice);
+        printf("Enter your choice: ");
+
+        if (scanf("%d", &userChoice) != 1) {
+            printf("Invalid input. Please enter a number.\n");
+            while (getchar() != '\n');
+
+            userChoice = -1;
+        }
 
         if (userChoice == 1) {
             addRun(&runs, &count, &capacity);
@@ -80,6 +87,10 @@ int main(void)
                     sortByTime(runs, timeSorted, count);
                     calculateStats(runs, count, averageTime, averageDistance, averagePace, slope);
                     displayReport(count, averageTime, averageDistance, averagePace, slope, timeSorted);
+                } else {
+                    printf("Memory allocation failed.\n");
+                    free(runs);
+                    return 1;
                 }
             } else {
                 printf("No run data.\n");
@@ -88,14 +99,14 @@ int main(void)
             free(timeSorted);
             timeSorted = NULL;
         } else if (userChoice != 0) {
-            printf("Invalid Input.\n");
+            printf("Invalid Input. Please enter 0, 1, or 2.\n");
         }
     }
 
     if (saveRuns(runs, count, filename) == 1) {
         printf("Run data uploaded successfully\n");
     } else {
-        printf("No run data.");
+        printf("Error saving run data to file.\n");
     }
 
     free(runs);
