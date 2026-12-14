@@ -119,7 +119,7 @@ void addRun(Run **runs, int *count, int *capacity)
 
     printf("Date (MM-DD-YYYY): ");
     if (scanf(" %11[^\n]", run.date) != 1) {
-        printf("Invalid date input.\n");
+        printf("Invalid date input. Please follow the format (MM-DD-YYYY).\n");
         while ((c = getchar()) != '\n' && c != EOF) {
         }
         return;
@@ -130,7 +130,7 @@ void addRun(Run **runs, int *count, int *capacity)
 
     printf("Run time in seconds: ");
     if (scanf(" %d", &run.time) != 1 || run.time <= 0) {
-        printf("Invalid input. Run time must be greater than zero.\n");
+        printf("Invalid input. Run time must be a numerical value that is greater than zero.\n");
         while ((c = getchar()) != '\n' && c != EOF) {
         }
         return;
@@ -138,7 +138,7 @@ void addRun(Run **runs, int *count, int *capacity)
 
     printf("Distance: ");
     if (scanf(" %lf", &run.distance) != 1 || !(run.distance > 0.0)) {
-        printf("Invalid input. Distance must be greater than zero.\n");
+        printf("Invalid input. Distance must be a numerical value that is greater than zero.\n");
         while ((c = getchar()) != '\n' && c != EOF) {
         }
         return;
@@ -231,35 +231,34 @@ void calculateStats(const Run *runs, int count, double *averageTime, double *ave
     double totalDistance = 0.0;
     double totalPace = 0.0;
 
-    double firstTime = runs[0].time;
-    double lastTime = runs[count - 1].time;
+    double paceIncrease = 0.0;
 
     for (i = 0; i < count; i++) {
         totalTime += runs[i].time;
         totalDistance += runs[i].distance;
         
-        if (runs[i].distance > 0.0) {
-            totalPace += runs[i].time / runs[i].distance;
+        if (runs[i].time > 0.0) {
+            totalPace += runs[i].distance / runs[i].time;
         } else {
             totalPace += 0.0;
         }
+
+        if ((time[i].time > 0.0) && (i > 0) && (runs[i - 1].time > 0.0)) {
+            paceIncrease += (runs[i].distance / runs[i].time) - (runs[i - 1].distance / runs[i - 1].time);
+        }
     }
+
     *averageTime = totalTime / count;
     *averageDistance = totalDistance / count;
     *averagePace = totalPace / count;
-
-    if (totalDistance == 0.0) {
-        *slope = 0.0;
-    } else {
-        *slope = ((firstTime - lastTime) / totalDistance);
-    }
+    *slope = paceIncrease / count;
 }
 
 //Written without AI
 void displayReport(int count, double *averageTime, double *averageDistance, double *averagePace, double *slope, Run *timeSorted)
 {
     if (count <= 0) {
-        printf("No runs to report.\n");
+        printf("No runs to report. Data file is empty.\n");
         return;
     }
     
@@ -270,7 +269,7 @@ void displayReport(int count, double *averageTime, double *averageDistance, doub
     printf("\n\tAverage Time: %.2f\n", *averageTime);
     printf("\tAverage Distance: %.2f\n", *averageDistance);
     printf("\tAverage Pace: %.2f\n", *averagePace);
-    printf("\tAverage Time Decrease Per Run: %.2f\n", *slope);
+    printf("\tAverage Pace Decrease Per Run: %.2f\n", *slope);
 
     if(count < 3) {
         limit = count;
@@ -281,6 +280,6 @@ void displayReport(int count, double *averageTime, double *averageDistance, doub
     printf("\n\tYour Top %d Pre-Run Meals Are:\n", limit);
 
     for (i = 0; i < limit; ++i) {
-        printf("\t\t-%s\n", timeSorted[i].meal);
+        printf("\t-%s\n", timeSorted[i].meal);
     }
 }
